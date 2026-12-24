@@ -7,10 +7,18 @@
   <title>Para os nossos Avós ♥</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23871f33' d='M16 29C-13 9 8-4 16 8 24-4 45 9 16 29'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="opcoes.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="seta" viewBox="0 0 24 24">
+        <path d="M3 12H21M14 5L21 12L14 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="astro" viewBox="0 0 60 60">
+        <path d="M30 0Q33 27 60 30Q33 33 30 60Q27 33 0 30Q27 27 30 0" fill="currentColor"/>
+        <path d="M12 12L48 48M48 12L12 48" stroke="currentColor" stroke-width="1.2"/>
+      </symbol>
       <symbol id="coracao" viewBox="0 0 32 29">
         <path fill="currentColor" d="M16 28C12 24 1 17 1 9A8 8 0 0 1 16 5 8 8 0 0 1 31 9C31 17 20 24 16 28Z"/>
       </symbol>
@@ -24,11 +32,33 @@
       </symbol>
     </defs>
   </svg>
-  <main>
+  <main data-cena="menu">
     <div class="paisagem" aria-hidden="true"></div>
     <div class="luz" aria-hidden="true"></div>
-    <canvas aria-hidden="true"></canvas>
-    <section class="inicio" aria-labelledby="saudacao">
+    <canvas id="confetes" aria-hidden="true"></canvas>
+    <section id="menu" aria-labelledby="titulo">
+      <header>
+        <div class="adorno" aria-hidden="true"><svg><use href="#coracao"/></svg></div>
+        <h1 id="titulo">Queridos <em>Avós</em></h1>
+        <p>Escolham como querem descobrir a surpresa.</p>
+      </header>
+      <nav aria-label="Escolher uma surpresa">
+        <button data-ir="presente">
+          <span class="capa"></span><span class="legenda">Abrir o presente <svg aria-hidden="true"><use href="#seta"/></svg></span>
+        </button>
+        <button data-ir="rio">
+          <span class="capa"></span><span class="legenda">Subir a bordo <svg aria-hidden="true"><use href="#seta"/></svg></span>
+        </button>
+        <button data-ir="noite">
+          <span class="capa"></span><span class="legenda">Seguir as estrelas <svg aria-hidden="true"><use href="#seta"/></svg></span>
+        </button>
+      </nav>
+      <p class="assinatura">Com amor, dos vossos netos</p>
+    </section>
+    <button id="voltar" class="controlo" hidden>
+      <svg aria-hidden="true"><use href="#seta"/></svg> Início
+    </button>
+    <section class="inicio" aria-labelledby="saudacao" hidden>
       <header>
         <div class="adorno" aria-hidden="true"><svg><use href="#coracao"/></svg></div>
         <h1 id="saudacao">Queridos <em>Avós</em></h1>
@@ -51,6 +81,40 @@
       </button>
       <p class="assinatura">Com amor, dos vossos netos</p>
     </section>
+    <section id="rio" aria-label="Um passeio de barco" hidden>
+      <canvas id="viagem" aria-hidden="true"></canvas>
+      <div class="narrativa" aria-live="polite">
+        <h2 tabindex="-1" id="frase"></h2>
+        <p class="regime" hidden>Tudo incluído</p>
+      </div>
+      <div class="comandos">
+        <button id="pausa" class="controlo">Pausar</button>
+        <button id="avancar" class="controlo">Descobrir o presente</button>
+        <button class="carta botao" hidden>Ler a dedicatória</button>
+      </div>
+    </section>
+    <section id="noite" aria-labelledby="pedido" hidden>
+      <div class="poeira" aria-hidden="true"></div>
+      <div class="pedido">
+        <h2 id="pedido" tabindex="-1">Façam um <em>pedido</em></h2>
+        <p id="guia" aria-live="polite">Toquem nas três estrelas para as acender.</p>
+      </div>
+      <div class="constelacao">
+        <svg viewBox="0 0 400 320" aria-hidden="true">
+          <path id="traco" pathLength="3" d="M200 301 C170 272 50 193 50 110 C50 26 148 2 200 79 C252 2 350 26 350 110 C350 193 230 272 200 301Z"/>
+        </svg>
+        <button aria-label="Acender a estrela da esquerda"><svg aria-hidden="true"><use href="#astro"/></svg></button>
+        <button aria-label="Acender a estrela da direita"><svg aria-hidden="true"><use href="#astro"/></svg></button>
+        <button aria-label="Acender a estrela de baixo"><svg aria-hidden="true"><use href="#astro"/></svg></button>
+      </div>
+      <div class="desejo" hidden>
+        <svg aria-hidden="true"><use href="#coracao"/></svg>
+        <p>O nosso desejo para vocês</p>
+        <h2 tabindex="-1">Um fim de semana <em>no Douro</em></h2>
+        <p class="regime">Tudo incluído</p>
+        <button class="carta botao">Ler a dedicatória</button>
+      </div>
+    </section>
     <section id="revelacao" aria-labelledby="destino" hidden>
       <article>
         <svg class="gravura" aria-hidden="true"><use href="#vale"/></svg>
@@ -61,12 +125,17 @@
         <div class="adorno" aria-hidden="true"><svg><use href="#coracao"/></svg></div>
         <p class="assinatura">Com amor, dos vossos netos</p>
       </article>
+      <div class="comandos">
       <button id="repetir" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4V10H9M3 10A9 9 0 1 1 5 18"/></svg>
-        Voltar ao início
+        Repetir
       </button>
+      <button class="controlo" id="sair">Voltar ao início</button>
+      </div>
     </section>
   </main>
+  <script src="vendor/three.min.js"></script>
+  <script src="rio.js"></script>
   <script src="surpresa.js"></script>
 </body>
 </html>
